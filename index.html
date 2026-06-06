@@ -1,0 +1,921 @@
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Portafolio | Estilo Windows XP</title>
+		<link rel="stylesheet" href="https://unpkg.com/xp.css" />
+		<style>
+			:root {
+				--xp-blue: #245edb;
+				--xp-blue-dark: #0b3ea8;
+				--xp-blue-light: #3b79ff;
+				--xp-start-bar: linear-gradient(180deg, #2f6be1, #0d46b4);
+				--xp-window: #ece9d8;
+				--xp-border-light: #ffffff;
+				--xp-border-mid: #c0c0c0;
+				--xp-border-dark: #404040;
+				--xp-text: #111;
+				--xp-taskbar: #1e5ec9;
+				--xp-taskbar-dark: #0a3f9f;
+				--xp-green: #58a93f;
+			}
+
+			* {
+				box-sizing: border-box;
+			}
+
+			html,
+			body {
+				margin: 0;
+				min-height: 100%;
+				font-family: Tahoma, Verdana, Segoe UI, sans-serif;
+				color: var(--xp-text);
+			}
+
+			body {
+				min-height: 100vh;
+				background-color: #3a6ea5;
+				background-image: url("assets/images/desktop/wallpaper.jpg");
+				background-size: cover;
+				background-position: center center;
+				background-repeat: no-repeat;
+				overflow: hidden;
+			}
+
+			.hill {
+				display: none;
+			}
+
+			.recycle-bin {
+				position: fixed;
+				right: 10px;
+				bottom: 70px;
+				z-index: 2;
+				display: grid;
+				justify-items: center;
+				gap: 4px;
+				width: 84px;
+				text-decoration: none;
+				color: #ffffff;
+				font-size: 12px;
+				text-shadow: 1px 1px 0 #000000;
+			}
+
+			.recycle-bin img {
+				width: 32px;
+				height: 32px;
+				display: block;
+			}
+
+			.recycle-bin span {
+				text-align: center;
+				line-height: 1.15;
+			}
+
+			.desktop {
+				position: relative;
+				z-index: 1;
+				padding: 24px 24px 72px;
+				min-height: calc(100vh - 36px);
+				display: flex;
+				align-items: center;
+				justify-content: center;
+			}
+
+			.portfolio-window {
+				width: min(920px, 100%);
+				box-shadow: 2px 2px 0 #00000055;
+				animation: pop-in 360ms ease-out;
+			}
+
+			.portfolio-window > .window-body {
+				padding: 14px;
+			}
+
+            .title-bar {
+                height: 28px;
+            }
+
+			.portfolio-window .title-bar-text {
+				display: inline-flex;
+				align-items: center;
+				gap: 8px;
+			}
+
+			.portfolio-window .title-bar-text::before {
+				content: "";
+				width: 14px;
+				height: 14px;
+				border-radius: 3px;
+				background: linear-gradient(180deg, #fff 0, #cde4ff 100%);
+				box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #6d9ce5;
+			}
+
+			.welcome {
+				padding: 12px;
+			}
+
+			.welcome legend {
+				padding: 0 6px;
+				font-weight: 700;
+			}
+
+			.welcome h1 {
+				margin: 0 0 8px;
+				font-size: clamp(22px, 4vw, 34px);
+			}
+
+			.welcome p {
+				margin: 0;
+				font-size: 15px;
+			}
+
+			.layout {
+				display: grid;
+				grid-template-columns: 180px 1fr;
+				gap: 12px;
+			}
+
+			.desktop-icons {
+				padding: 10px;
+				display: grid;
+				gap: 10px;
+				align-content: start;
+			}
+
+			.desktop-icons legend {
+				padding: 0 6px;
+				font-weight: 700;
+			}
+
+			.desktop-icons ul {
+				list-style: none;
+				padding: 0;
+				margin: 0;
+				display: grid;
+				gap: 10px;
+			}
+
+			.icon-item {
+				display: grid;
+				grid-template-columns: 32px 1fr;
+				gap: 8px;
+				align-items: center;
+				font-size: 13px;
+			}
+
+			.icon-item .ico {
+				width: 32px;
+				height: 32px;
+				border-radius: 4px;
+				border: 1px solid #3a71ca;
+				background: linear-gradient(180deg, #fff 0, #9ec3ff 100%);
+			}
+
+			.panel {
+				padding: 12px;
+			}
+
+			.panel legend {
+				padding: 0 6px;
+				font-size: 18px;
+				font-weight: 700;
+			}
+
+			.panel h2 {
+				margin: 0 0 8px;
+				font-size: 18px;
+			}
+
+			.panel p {
+				margin: 0 0 10px;
+				font-size: 14px;
+			}
+
+			.projects {
+				display: grid;
+				grid-template-columns: repeat(2, minmax(0, 1fr));
+				gap: 10px;
+			}
+
+			.card {
+				padding: 10px;
+				margin: 0;
+			}
+
+			.card h3 {
+				margin: 0;
+				font-size: 15px;
+			}
+
+			.card legend {
+				padding: 0 6px;
+				font-size: 13px;
+				font-weight: 700;
+			}
+
+			.card p {
+				margin: 0;
+				font-size: 13px;
+			}
+
+			.actions {
+				display: flex;
+				flex-wrap: wrap;
+				gap: 8px;
+				margin-top: 10px;
+			}
+
+			.actions button {
+				min-width: 108px;
+			}
+
+			.taskbar {
+				position: fixed;
+				left: 0;
+				right: 0;
+				bottom: 0;
+				height: 36px;
+				z-index: 10;
+				display: flex;
+				align-items: center;
+				gap: 8px;
+				padding: 4px 0;
+				background: linear-gradient(180deg, var(--xp-taskbar), var(--xp-taskbar-dark));
+				border-top: 1px solid #6ca6ff;
+			}
+
+			.start-wrap {
+				position: relative;
+				display: inline-flex;
+				align-items: center;
+				height: calc(100% + 8px);
+				margin: -4px 0;
+			}
+
+			.start-btn {
+				display: inline-flex;
+				align-items: center;
+				gap: 7px;
+				min-width: 110px;
+				height: 104.4%;
+				padding: 0 10px;
+				font-style: italic;
+				font-weight: 700;
+				color: #fff;
+				background: linear-gradient(180deg, #4ec14e, #2f8f2f);
+				border: 1px solid #1f5f1f;
+				border-left: none;
+				border-radius: 0 14px 14px 0;
+				text-shadow: 0 1px 0 #1d5e1d;
+                font-size: 18px;
+			}
+
+			.start-menu {
+				position: absolute;
+				left: 0;
+				bottom: calc(100% + 6px);
+				width: min(500px, 94vw);
+				display: none;
+				z-index: 30;
+				border: 1px solid #0c3d9e;
+				box-shadow: 3px 3px 0 #00000055;
+				background: var(--xp-start-bar) !important;
+			}
+
+			.start-menu.open {
+				display: block;
+			}
+
+			.start-menu .window-body {
+				padding: 0;
+				background: var(--xp-start-bar) !important;
+			}
+
+			.start-user {
+				display: flex;
+				align-items: center;
+				gap: 10px;
+				padding: 8px 10px 9px;
+				color: #fff;
+				font-weight: 700;
+				background: transparent;
+				border-bottom: none;
+			}
+
+			.start-avatar {
+				width: 42px;
+				height: 42px;
+				border-radius: 8px;
+				background-image: url("assets/images/menu/avatar.png");
+				background-size: cover;
+				background-position: center;
+				background-repeat: no-repeat;
+				border: 2px solid #fff;
+				box-shadow: 0 0 0 1px #285dbf;
+			}
+
+			.start-content {
+				display: grid;
+				grid-template-columns: 1.2fr 0.8fr;
+				min-height: 300px;
+			}
+
+			.start-left {
+				background: #ffffff;
+				padding: 8px;
+				display: grid;
+				align-content: start;
+				gap: 6px;
+			}
+
+			.start-right {
+				background: linear-gradient(180deg, #d7e6fb, #c8dcfa);
+				padding: 8px;
+				display: grid;
+				align-content: start;
+				gap: 6px;
+				border-left: 1px solid #9bb8e8;
+			}
+
+			.start-group-title {
+				margin: 6px 4px 2px;
+				font-size: 11px;
+				font-weight: 700;
+				color: #1e4b9f;
+			}
+
+			.start-item {
+				display: grid;
+				grid-template-columns: 20px 1fr;
+				align-items: center;
+				gap: 8px;
+				width: 100%;
+				padding: 5px 6px;
+				text-align: left;
+			}
+
+			.start-menu .start-item:hover {
+				background: #2f71cd;
+			}
+
+			.start-menu .start-item:hover > span:last-child {
+				color: #ffffff;
+			}
+
+			.start-right .start-item > span:last-child {
+				color: #0b3ea8;
+				font-weight: 400;
+			}
+
+			.start-right .start-item.is-strong > span:last-child {
+				font-weight: 700;
+			}
+
+			.start-item .menu-ico {
+				width: 24px;
+				height: 24px;
+				border-radius: 4px;
+				background: linear-gradient(180deg, #fff, #b9d2ff);
+				border: 1px solid #4f77be;
+			}
+
+			.menu-ico.ico-my-documents {
+				background-image: url("assets/images/menu/my-documents.png");
+				background-size: contain;
+				background-position: center;
+				background-repeat: no-repeat;
+				border: none;
+				background-color: transparent;
+			}
+
+            .menu-ico.ico-my-pictures {
+                background-image: url("assets/images/menu/my-pictures.png");
+                background-size: contain;
+                background-position: center;
+                background-repeat: no-repeat;
+                border: none;
+                background-color: transparent;
+            }
+
+            .menu-ico.ico-my-music {
+                background-image: url("assets/images/menu/my-music.png");
+                background-size: contain;
+                background-position: center;
+                background-repeat: no-repeat;
+                border: none;
+                background-color: transparent;
+            }
+
+            .menu-ico.ico-my-computer {
+                background-image: url("assets/images/menu/my-computer.png");
+                background-size: contain;
+                background-position: center;
+                background-repeat: no-repeat;
+                border: none;
+                background-color: transparent;
+            }
+
+            .menu-ico.ico-control-panel {
+                background-image: url("assets/images/menu/control-panel.webp");
+                background-size: contain;
+                background-position: center;
+                background-repeat: no-repeat;
+                border: none;
+                background-color: transparent;
+            }
+
+            .menu-ico.ico-help-and-support {
+                background-image: url("assets/images/menu/help-and-support.png");
+                background-size: contain;
+                background-position: center;
+                background-repeat: no-repeat;
+                border: none;
+                background-color: transparent;
+            }
+
+            .menu-ico.ico-search {
+                background-image: url("assets/images/menu/search.png");
+                background-size: contain;
+                background-position: center;
+                background-repeat: no-repeat;
+                border: none;
+                background-color: transparent;
+            }
+
+            .menu-ico.ico-run {
+                background-image: url("assets/images/menu/run.webp");
+                background-size: contain;
+                background-position: center;
+                background-repeat: no-repeat;
+                border: none;
+                background-color: transparent;
+            }
+
+			.start-sep {
+				height: 1px;
+				background: #d5dff1;
+				margin: 3px 2px;
+			}
+
+			.start-sep-blue {
+				height: 1px;
+				background: linear-gradient(90deg, #6ea0ff, #1f5ed8);
+				margin: 3px 2px;
+			}
+
+			.start-footer {
+				padding: 7px 8px;
+				display: flex;
+				justify-content: flex-end;
+				gap: 2px;
+				background: linear-gradient(180deg, #2b68d8, #0f48b5);
+				border-top: 1px solid #6f99ef;
+			}
+
+			.start-footer .start-item {
+				min-width: 0;
+				width: auto;
+				flex: 0 0 auto;
+				display: inline-flex;
+				align-items: center;
+				justify-content: flex-start;
+				gap: 4px;
+				color: #ffffff;
+				padding: 4px 2px;
+			}
+
+			#start-logoff::before,
+			#start-close::before {
+				content: "";
+				width: 24px;
+				height: 24px;
+				background-size: contain;
+				background-position: center;
+				background-repeat: no-repeat;
+			}
+
+			#start-logoff::before {
+				background-image: url("assets/images/menu/logout.png");
+			}
+
+			#start-close::before {
+				background-image: url("assets/images/menu/power-off.png");
+			}
+
+			.start-dot {
+				width: 32px;
+				height: 32px;
+				background-image: url("assets/images/menu/windows-logo.png");
+				background-size: contain;
+				background-position: center;
+				background-repeat: no-repeat;
+			}
+
+			.task-items {
+				flex: 1;
+				height: calc(100% + 8px);
+				margin: -4px 0;
+				display: flex;
+				align-items: center;
+				gap: 6px;
+				overflow: auto;
+			}
+
+			.task-item-btn {
+				min-width: 140px;
+				max-width: 240px;
+				height: 100%;
+				margin: 0;
+				padding: 0 10px;
+				background: #397ef4;
+				border: 1px solid #2d67c9;
+				color: #ffffff;
+				text-align: left;
+				white-space: nowrap;
+				overflow: hidden;
+				text-overflow: ellipsis;
+			}
+
+			.clock {
+				min-width: 74px;
+				height: calc(100% + 8px);
+				margin: -4px 0;
+				padding: 0 6px;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				background: #0f90e8;
+				color: #ffffff;
+				border: 1px solid #0f90e8;
+				border-left: 1px solid #000000;
+				font-size: 12px;
+				text-align: center;
+			}
+
+			@keyframes pop-in {
+				from {
+					opacity: 0;
+					transform: scale(0.96) translateY(12px);
+				}
+				to {
+					opacity: 1;
+					transform: scale(1) translateY(0);
+				}
+			}
+
+			@media (max-width: 860px) {
+				.layout {
+					grid-template-columns: 1fr;
+				}
+
+				.desktop-icons {
+					grid-template-columns: repeat(2, minmax(0, 1fr));
+				}
+
+				.projects {
+					grid-template-columns: 1fr;
+				}
+			}
+
+			@media (max-width: 560px) {
+				.desktop {
+					padding: 12px 10px 56px;
+					align-items: start;
+				}
+
+				.window {
+					width: 100%;
+				}
+
+				.taskbar {
+					height: 44px;
+					padding: 6px 0;
+				}
+
+				.start-menu {
+					bottom: calc(100% + 4px);
+					left: 0;
+					width: min(500px, 96vw);
+				}
+
+				.start-content {
+					min-height: 260px;
+				}
+
+				.start-btn {
+					min-width: 110px;
+					height: 100%;
+					padding: 0 10px;
+				}
+
+				.start-wrap {
+					height: calc(100% + 12px);
+					margin: -6px 0;
+				}
+
+				.task-item-btn {
+					min-width: 110px;
+					max-width: 170px;
+					height: 100%;
+					margin: 0;
+				}
+
+				.task-items {
+					height: calc(100% + 12px);
+					margin: -6px 0;
+				}
+
+				.clock {
+					min-width: 66px;
+					height: calc(100% + 12px);
+					margin: -6px 0;
+				}
+
+				.recycle-bin {
+					right: 8px;
+					bottom: 56px;
+					width: 72px;
+					z-index: 0;
+				}
+			}
+		</style>
+	</head>
+	<body>
+		<div class="hill" aria-hidden="true"></div>
+
+		<main class="desktop">
+			<section class="window portfolio-window" role="region" aria-label="Ventana principal del portafolio">
+				<header class="title-bar">
+					<div class="title-bar-text">Mi Portafolio.exe</div>
+					<div class="title-bar-controls" aria-hidden="true">
+						<button aria-label="Minimize"></button>
+						<button aria-label="Maximize"></button>
+						<button aria-label="Close"></button>
+					</div>
+				</header>
+
+				<div class="window-body">
+					<fieldset class="welcome">
+						<legend>Bienvenido</legend>
+						<h1>Hola, soy Byron Villegas Moya</h1>
+						<p>
+							Desarrollador web enfocado en crear experiencias limpias, rápidas y útiles.
+							Bienvenido a mi escritorio digital estilo Windows XP.
+						</p>
+					</fieldset>
+
+					<div class="layout">
+						<fieldset class="desktop-icons" aria-label="Accesos rápidos">
+							<legend>Accesos rápidos</legend>
+							<ul>
+								<li class="icon-item">
+									<span class="ico" aria-hidden="true"></span>
+									<span>Sobre mí</span>
+								</li>
+								<li class="icon-item">
+									<span class="ico" aria-hidden="true"></span>
+									<span>Proyectos</span>
+								</li>
+								<li class="icon-item">
+									<span class="ico" aria-hidden="true"></span>
+									<span>Habilidades</span>
+								</li>
+								<li class="icon-item">
+									<span class="ico" aria-hidden="true"></span>
+									<span>Contacto</span>
+								</li>
+							</ul>
+						</fieldset>
+
+						<fieldset class="panel">
+							<legend>Proyectos Destacados</legend>
+							<p>
+								Reemplaza estos ejemplos por tus proyectos reales con enlaces a GitHub,
+								demo online y una descripción breve del valor que aportan.
+							</p>
+
+							<div class="projects">
+								<fieldset class="card">
+									<legend>Proyecto 01</legend>
+									<h3>Dashboard de Ventas</h3>
+									<p>Panel analítico con gráficas, filtros por fecha y exportación en CSV.</p>
+								</fieldset>
+								<fieldset class="card">
+									<legend>Proyecto 02</legend>
+									<h3>App de Tareas</h3>
+									<p>Aplicación full stack con autenticación, prioridades y modo offline.</p>
+								</fieldset>
+								<fieldset class="card">
+									<legend>Proyecto 03</legend>
+									<h3>Landing para Startup</h3>
+									<p>Sitio optimizado para conversiones con animaciones y SEO técnico.</p>
+								</fieldset>
+								<fieldset class="card">
+									<legend>Proyecto 04</legend>
+									<h3>API de Inventario</h3>
+									<p>API REST con documentación OpenAPI, control de stock y roles.</p>
+								</fieldset>
+							</div>
+
+							<div class="actions">
+								<button type="button" data-href="https://github.com/">GitHub</button>
+								<button type="button" data-href="https://www.linkedin.com/">LinkedIn</button>
+								<button type="button" data-href="mailto:tu-correo@ejemplo.com">Contacto</button>
+							</div>
+						</fieldset>
+					</div>
+				</div>
+			</section>
+		</main>
+
+		<a class="recycle-bin" href="#" aria-label="Papelera de reciclaje">
+			<img src="assets/images/desktop/empty-recycle-bin.png" alt="" aria-hidden="true" />
+			<span>Recycle Bin</span>
+		</a>
+
+		<footer class="taskbar" aria-label="Barra de tareas">
+			<div class="start-wrap">
+				<button class="start-btn" id="start-btn" type="button" aria-haspopup="true" aria-expanded="false" aria-controls="start-menu">
+					<span class="start-dot" aria-hidden="true"></span>
+					<span>start</span>
+				</button>
+				<section class="start-menu window" id="start-menu" role="menu" aria-label="Menú Start">
+					<div class="window-body">
+						<div class="start-user">
+							<div class="start-avatar" aria-hidden="true"></div>
+							<div>Byron Villegas Moya</div>
+						</div>
+
+						<div class="start-content">
+							<div class="start-left">
+								<div class="start-item" data-href="https://github.com/" role="menuitem">
+									<span class="menu-ico" aria-hidden="true"></span>
+									<span>GitHub</span>
+								</div>
+								<div class="start-item" data-href="https://www.linkedin.com/" role="menuitem">
+									<span class="menu-ico" aria-hidden="true"></span>
+									<span>LinkedIn</span>
+								</div>
+								<div class="start-item" data-href="mailto:tu-correo@ejemplo.com" role="menuitem">
+									<span class="menu-ico" aria-hidden="true"></span>
+									<span>Correo</span>
+								</div>
+								<div class="start-sep" aria-hidden="true"></div>
+								<div class="start-item" role="menuitem">
+									<span class="menu-ico" aria-hidden="true"></span>
+									<span>Mis proyectos</span>
+								</div>
+								<div class="start-item" role="menuitem">
+									<span class="menu-ico ico-my-documents" aria-hidden="true"></span>
+									<span>Mis documentos</span>
+								</div>
+							</div>
+
+							<div class="start-right">
+								<div class="start-item is-strong" role="menuitem">
+									<span class="menu-ico ico-my-documents" aria-hidden="true"></span>
+									<span>My Documents</span>
+								</div>
+								<div class="start-item is-strong" role="menuitem">
+									<span class="menu-ico ico-my-recent-documents" aria-hidden="true"></span>
+									<span>My Recent Documents</span>
+								</div>
+								<div class="start-item is-strong" role="menuitem">
+									<span class="menu-ico ico-my-pictures" aria-hidden="true"></span>
+									<span>My Pictures</span>
+								</div>
+								<div class="start-item is-strong" role="menuitem">
+									<span class="menu-ico ico-my-music" aria-hidden="true"></span>
+									<span>My Music</span>
+								</div>
+								<div class="start-item is-strong" role="menuitem">
+									<span class="menu-ico ico-my-computer" aria-hidden="true"></span>
+									<span>My Computer</span>
+								</div>
+								<div class="start-sep-blue" aria-hidden="true"></div>
+								<div class="start-item" role="menuitem">
+									<span class="menu-ico ico-control-panel" aria-hidden="true"></span>
+									<span>Control Panel</span>
+								</div>
+								<div class="start-sep-blue" aria-hidden="true"></div>
+								<div class="start-item" role="menuitem">
+									<span class="menu-ico ico-help-and-support" aria-hidden="true"></span>
+									<span>Help and Support</span>
+								</div>
+								<div class="start-item" role="menuitem">
+									<span class="menu-ico ico-search" aria-hidden="true"></span>
+									<span>Search</span>
+								</div>
+								<div class="start-item" role="menuitem">
+									<span class="menu-ico ico-run" aria-hidden="true"></span>
+									<span>Run...</span>
+								</div>
+							</div>
+						</div>
+
+						<div class="start-footer">
+							<div class="start-item" id="start-logoff" role="menuitem">Log Off</div>
+							<div class="start-item" id="start-close" role="menuitem">Shut Down</div>
+						</div>
+					</div>
+				</section>
+			</div>
+			<div class="task-items" aria-hidden="true">
+				<button class="task-item-btn" type="button" aria-current="page">My Portfolio.exe</button>
+			</div>
+			<div class="clock" id="xp-clock" role="timer" aria-live="polite" aria-label="Current Time">00:00</div>
+		</footer>
+
+		<script>
+			const clockEl = document.getElementById("xp-clock");
+			const startBtn = document.getElementById("start-btn");
+			const startMenu = document.getElementById("start-menu");
+			const startClose = document.getElementById("start-close");
+			const startLogoff = document.getElementById("start-logoff");
+			const actionButtons = document.querySelectorAll(".actions button[data-href]");
+			const startMenuLinks = document.querySelectorAll(".start-menu .start-item[data-href]");
+			const startMenuItems = document.querySelectorAll(".start-menu .start-item");
+
+			function updateClock() {
+				const now = new Date();
+				const time = now.toLocaleTimeString("en-US", {
+					hour: "2-digit",
+					minute: "2-digit"
+				});
+				clockEl.textContent = time;
+			}
+
+			actionButtons.forEach((button) => {
+				button.addEventListener("click", () => {
+					const href = button.getAttribute("data-href");
+					if (!href) return;
+
+					if (href.startsWith("mailto:")) {
+						window.location.href = href;
+						return;
+					}
+
+					window.open(href, "_blank", "noopener,noreferrer");
+				});
+			});
+
+			function closeStartMenu() {
+				startMenu.classList.remove("open");
+				startBtn.setAttribute("aria-expanded", "false");
+			}
+
+			function toggleStartMenu() {
+				const isOpen = startMenu.classList.toggle("open");
+				startBtn.setAttribute("aria-expanded", String(isOpen));
+			}
+
+			startBtn.addEventListener("click", (event) => {
+				event.stopPropagation();
+				toggleStartMenu();
+			});
+
+			startClose.addEventListener("click", closeStartMenu);
+			startLogoff.addEventListener("click", closeStartMenu);
+
+			startMenuLinks.forEach((item) => {
+				item.addEventListener("click", () => {
+					const href = item.getAttribute("data-href");
+					if (!href) return;
+
+					if (href.startsWith("mailto:")) {
+						window.location.href = href;
+					} else {
+						window.open(href, "_blank", "noopener,noreferrer");
+					}
+
+					closeStartMenu();
+				});
+			});
+
+			startMenuItems.forEach((button) => {
+				button.addEventListener("click", () => {
+					if (!button.hasAttribute("data-href")) {
+						closeStartMenu();
+					}
+				});
+			});
+
+			document.addEventListener("click", (event) => {
+				if (!startMenu.classList.contains("open")) return;
+				if (startMenu.contains(event.target) || startBtn.contains(event.target)) return;
+				closeStartMenu();
+			});
+
+			document.addEventListener("keydown", (event) => {
+				if (event.key === "Escape") {
+					closeStartMenu();
+				}
+			});
+
+			updateClock();
+			setInterval(updateClock, 1000);
+		</script>
+	</body>
+</html>
